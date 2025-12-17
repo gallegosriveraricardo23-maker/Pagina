@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construyendo Puentes: Inclusión para Todas y Todos</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f6;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    nav {
+      background-color: #388e3c;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #2e7d32;
+    }
+    nav a.active {
+      background-color: #66bb6a;
+      color: #fff;
+    }
+
+    header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 100px 20px 60px;
+      background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b');
+      background-size: cover;
+      background-position: center;
+    }
+    header h1 {
+      font-size: 2.5em;
+      background: rgba(0, 0, 0, 0.5);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    section h2 {
+      color: #4CAF50;
+      border-left: 6px solid #4CAF50;
+      padding-left: 10px;
+    }
+
+    .imagenes, .videos {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .imagenes img {
+      width: 300px;
+      height: 200px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .imagenes img:hover {
+      transform: scale(1.05);
+    }
+    iframe {
+      width: 320px;
+      height: 180px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    ul {
+      list-style-type: "✔️ ";
+      padding-left: 20px;
+    }
+    .database {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    .testimonio {
+      background: #fff;
+      padding: 12px;
+      margin: 12px 0;
+      border-left: 6px solid #4CAF50;
+      border-radius: 8px;
+    }
+    .testimonio p {
+      margin: 6px 0;
+    }
+    .testimonio .autor {
+      font-weight: bold;
+      margin-top: 6px;
+      color: #2e7d32;
+    }
+
+    footer {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 700px) {
+      iframe, .imagenes img {
+        width: 90%;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+    
+  </style>
+</head>
+
+<body>
+  <nav id="menu">
+    <a href="#que-es">¿Qué es la inclusión?</a>
+    <a href="#principios">Principios</a>
+    <a href="#videos">Videos</a>
+    <a href="#practicas">Prácticas</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#conclusiones">Conclusiones</a>
+    <a href="#analisis-interfaz">Análisis Interfaz</a>
+    <a href="#prototipos-evaluacion">Prototipos y Evaluacion</a>
+  </nav>
+
+  <header>
+    <h1>Construyendo Puentes: Inclusión para Todas y Todos</h1>
+    <p>Eje transversal: Inclusión educativa</p>
+  </header>
+
+  <section id="que-es">
+    <h2>¿Qué es la inclusión educativa?</h2>
+    <p id="texto-inclusion"></p>
+    <div class="imagenes" id="imagenes-inclusion"></div>
+
+    <!-- HIPERVÍNCULO 1: UNESCO (SE MANTIENE) -->
+    <a href="https://www.unesco.org/es/education/inclusion" target="_blank">
+      <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=60"
+           style="width:250px; border-radius:12px; margin-top:20px;"
+           alt="UNESCO Inclusión Educativa">
+    </a>
+  </section>
+
+  <section id="principios">
+    <h2>Principios de la inclusión</h2>
+    <p id="texto-principios"></p>
+    <ul id="lista-principios"></ul>
+    <div class="imagenes" id="imagenes-principios"></div>
+  </section>
+
+  <section id="videos">
+    <h2>Videos sobre inclusión educativa</h2>
+    <p>Explora estos videos que muestran cómo se aplican los principios de la inclusión educativa en distintos contextos.</p>
+    <div class="videos" id="videos-inclusion"></div>
+
+    <!-- HIPERVÍNCULO 2: UNICEF (SE MANTIENE) -->
+    <a href="https://www.unicef.org/education/inclusive-education" target="_blank">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=60"
+           style="width:250px; border-radius:12px; margin-top:20px;"
+           alt="UNICEF Educación Inclusiva">
+    </a>
+  </section>
+
+  <section id="practicas">
+    <h2>Ejemplos de prácticas inclusivas</h2>
+    <p id="texto-practicas"></p>
+    <ul id="lista-practicas"></ul>
+    <div class="imagenes" id="imagenes-practicas"></div>
+  </section>
+
+  <section id="testimonios">
+    <h2>Testimonios de inclusión</h2>
+    <div id="contenedor-testimonios" class="database"></div>
+  </section>
+
+  <section id="conclusiones">
+    <h2>Conclusiones y Referencias</h2>
+    <p id="texto-conclusiones"></p>
+    <ul id="lista-referencias"></ul>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- NUEVA SECCIÓN: ANÁLISIS DE LA INTERFAZ    -->
+  <section id="analisis-interfaz" style="padding: 40px; margin-top: 40px; background: #f4f4f4; border-radius: 10px;">
+    <h2 style="font-size: 28px; color: #333; margin-bottom: 15px;">
+      Análisis y Evaluación de la Interfaz con Relación a los Usuarios
+    </h2>
+
+    <p style="font-size: 18px; color: #444; line-height: 1.6;">
+      La interfaz está diseñada para atender las necesidades de estudiantes, docentes y público interesado en la 
+      inclusión educativa. Se evaluó que los usuarios requieren:
+    </p>
+
+    <ul style="font-size: 18px; color: #444; line-height: 1.6; margin-left: 30px;">
+      <li>Acceso claro y rápido a la información más relevante sobre inclusión educativa.</li>
+      <li>Navegación sencilla mediante secciones bien definidas y organizadas.</li>
+      <li>Contenido visual (imágenes) que facilite la comprensión de los conceptos.</li>
+      <li>Testimonios reales que acerquen al usuario a experiencias auténticas.</li>
+      <li>Una estructura legible, con títulos, subtítulos y bloques bien diferenciados.</li>
+      <li>Contrastes adecuados y tamaño de letra legible para accesibilidad básica.</li>
+      <li>Compatibilidad con dispositivos móviles mediante diseño responsivo.</li>
+    </ul>
+
+    <h2 style="font-size: 28px; color: #333; margin-top: 30px; margin-bottom: 15px;">
+      Definición del Comportamiento de la Interfaz en la Interacción con los Usuarios
+    </h2>
+
+    <p style="font-size: 18px; color: #444; line-height: 1.6;">
+      La interfaz se comportará de forma intuitiva y predecible para favorecer la usabilidad:
+    </p>
+
+    <ul style="font-size: 18px; color: #444; line-height: 1.6; margin-left: 30px;">
+      <li>Al cargar la página, el menú fijo permite acceder rápidamente a cada sección sin desplazamientos largos.</li>
+      <li>Las imágenes funcionan como apoyo visual; al pasar el cursor pueden ampliarse ligeramente (efecto hover).</li>
+      <li>Los videos se reproducen dentro de iframes independientes para no interferir con la navegación.</li>
+      <li>Los testimonios se muestran en un bloque destacado y ordenado, facilitando la lectura rápida.</li>
+      <li>Las referencias abren en nueva pestaña para que el usuario no pierda su lugar en la página.</li>
+      <li>En dispositivos pequeños, los elementos se redimensionan para mantener legibilidad y accesibilidad.</li>
+      <li>Se sugiere como mejora futura: controles de accesibilidad (aumento de fuente, modo alto contraste) y etiquetas ARIA para lectores de pantalla.</li>
+    </ul>
+  </section>
+<!-- ========================================= -->
+<!-- NUEVA SECCIÓN: PROTOTIPOS Y EVALUACIÓN    -->
+<section id="prototipos-evaluacion" style="padding: 40px; margin-top: 40px; background: #eef7ee; border-radius: 10px;">
+  <h2 style="font-size: 28px; color: #2e7d32; margin-bottom: 15px;">
+    Prototipos y Métodos de Evaluación de la Página
+  </h2>
+
+  <h3 style="color: #388e3c;">Diseño de Prototipos</h3>
+  <p style="font-size: 18px; color: #444; line-height: 1.6;">
+    Con el fin de que el plantel educativo comprenda el desarrollo y funcionamiento de esta página,
+    se proponen prototipos visuales sencillos que permiten evaluar su diseño antes de su implementación total.
+    Estos prototipos incluyen:
+  </p>
+
+  <ul style="font-size: 18px; color: #444; line-height: 1.6; margin-left: 30px;">
+    <li>Bocetos de la estructura general de la página (wireframes simples).</li>
+    <li>Distribución visual de cada sección: inclusión, principios, videos, prácticas y testimonios.</li>
+    <li>Representación previa del menú, encabezado y uso de imágenes.</li>
+    <li>Simulaciones del desplazamiento y navegación para anticipar la experiencia del usuario.</li>
+    <li>Identificación clara de dónde se ubican hipervínculos, imágenes, videos y referencias.</li>
+  </ul>
+
+  <h3 style="color: #388e3c; margin-top: 30px;">Métodos de Evaluación de la Página</h3>
+  <p style="font-size: 18px; color: #444; line-height: 1.6;">
+    Para verificar que la página cumple con las necesidades de los usuarios, se sugieren métodos de evaluación prácticos
+    y accesibles para docentes, alumnos y administradores del plantel:
+  </p>
+
+  <ul style="font-size: 18px; color: #444; line-height: 1.6; margin-left: 30px;">
+    <li>Encuestas breves sobre claridad, utilidad y accesibilidad de la información.</li>
+    <li>Pruebas de navegación donde los usuarios realizan tareas específicas (encontrar un video, leer un testimonio, etc.).</li>
+    <li>Observación directa del comportamiento del usuario durante el recorrido por la página.</li>
+    <li>Revisión docente para asegurar que el contenido sea pedagógico y pertinente.</li>
+    <li>Evaluación de accesibilidad para comprobar legibilidad, contraste visual y facilidad de uso en móviles.</li>
+  </ul>
+
+  <p style="font-size: 18px; color: #444; line-height: 1.6;">
+    Los resultados obtenidos permitirán adaptar, corregir o ampliar la página
+    para satisfacer de forma más eficiente las necesidades de todos los usuarios.
+  </p>
+</section>
+<section id="formulario-contacto" style="padding: 40px; margin-top: 40px; background: #e8f5e9; border-radius: 10px;">
+  <h2 style="font-size: 28px; color: #2e7d32; margin-bottom: 15px;">
+    Formulario de Retroalimentación sobre Inclusión Educativa
+  </h2>
+
+  <p style="font-size: 18px; color: #444;">
+    Completa este formulario para compartir tus opiniones, experiencias o sugerencias.
+  </p>
+
+  <form id="form-inclusion" style="max-width: 700px; margin: auto;">
+
+    <!-- 1. Nombre -->
+    <label>Nombre completo:</label>
+    <input type="text" id="nombre" required class="input-form">
+
+    <!-- 2. Correo -->
+    <label>Correo electrónico:</label>
+    <input type="email" id="correo" required class="input-form">
+
+    <!-- 3. Edad -->
+    <label>Edad:</label>
+    <input type="number" id="edad" min="5" max="120" required class="input-form">
+
+    <!-- 4. Rol -->
+    <label>Tu rol en la comunidad educativa:</label>
+    <select id="rol" required class="input-form">
+      <option value="">Seleccione una opción</option>
+      <option>Estudiante</option>
+      <option>Docente</option>
+      <option>Padre/Madre de familia</option>
+      <option>Directivo</option>
+      <option>Otro</option>
+    </select>
+
+    <!-- 5. Grado / Nivel -->
+    <label>Grado o nivel educativo (si aplica):</label>
+    <input type="text" id="grado" class="input-form">
+
+    <!-- 6. ¿Conoces el concepto de inclusión educativa? -->
+    <label>¿Conoces el concepto de inclusión educativa?</label>
+    <select id="conoce" required class="input-form">
+      <option value="">Seleccione una opción</option>
+      <option>Sí, totalmente</option>
+      <option>Más o menos</option>
+      <option>No</option>
+    </select>
+
+    <!-- 7. ¿Has vivido o visto prácticas inclusivas? -->
+    <label>¿Has vivido o visto prácticas inclusivas en tu escuela?</label>
+    <select id="experiencia" required class="input-form">
+      <option value="">Seleccione una opción</option>
+      <option>Sí</option>
+      <option>No</option>
+      <option>No estoy seguro(a)</option>
+    </select>
+
+    <!-- 8. Opinión -->
+    <label>Describe una experiencia o situación relacionada con la inclusión:</label>
+    <textarea id="opiniones" rows="4" class="input-form" required></textarea>
+
+    <!-- 9. Sugerencias -->
+    <label>Sugerencias para mejorar la inclusión en tu escuela:</label>
+    <textarea id="sugerencias" rows="3" class="input-form"></textarea>
+
+    <!-- 10. Nivel de satisfacción -->
+    <label>Nivel de satisfacción con esta página (1 = bajo, 5 = excelente):</label>
+    <input type="range" id="satisfaccion" min="1" max="5" class="input-form">
+
+    <!-- Botón -->
+    <button type="submit" class="btn-form">
+      Enviar formulario
+    </button>
+
+    <!-- Mensaje de confirmación -->
+    <p id="resultado-form"
+       style="margin-top: 20px; font-size: 20px; color: #2e7d32; font-weight: bold; text-align: center; display: none;">
+      ¡Gracias por tu retroalimentación!
+    </p>
+
+  </form>
+</section>
+
+  <footer>
+    <p>Página creada por González Arteaga Daniela Yamilet y Gallegos Rivera Ricardo</p>
+  </footer>
+
+  <script>
+    const baseDeDatos = {
+      inclusionEducativa: {
+        texto: `
+          La inclusión educativa busca garantizar que todas las personas, sin importar sus condiciones, 
+          participen en igualdad de oportunidades dentro del sistema educativo.
+          Fomenta un ambiente donde la diversidad cultural, lingüística y social sea vista como una fortaleza.
+          Además, promueve la eliminación de barreras físicas, actitudinales y pedagógicas,
+          asegurando que cada alumno pueda desarrollarse plenamente dentro del aula. La inclusión educativa no solo garantiza acceso, también promueve que todos los estudiantes 
+         participen activamente en las actividades académicas y sociales. Las escuelas inclusivas fomentan 
+         ambientes donde cada persona se siente valorada y acompañada en su aprendizaje.`,
+        imagenes: [
+          "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=60",
+          "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=60",
+          "https://images.unsplash.com/photo-1526662092594-e98c1e356d6c?auto=format&fit=crop&w=800&q=60"
+        ]
+      },
+      principios: {
+        texto: `
+          Los principios de la inclusión educativa promueven valores de respeto, equidad y trabajo colaborativo.
+          Cada estudiante tiene el derecho a recibir una educación que responda a sus necesidades y capacidades.
+          La inclusión también se basa en el reconocimiento del potencial de cada persona,
+          fomentando aulas más humanas, abiertas y dialogantes. Estos principios buscan transformar el aula en un espacio seguro, respetuoso y colaborativo
+          donde cada estudiante tenga la oportunidad de aprender a su ritmo y estilo.`,
+        lista: [
+          "Igualdad de oportunidades para todos los alumnos.",
+          "Equidad educativa: cada quien recibe el apoyo que necesita.",
+          "Respeto a la diversidad cultural y social.",
+          "Participación activa y democrática.",
+          "Trabajo en equipo entre estudiantes y docentes."
+        ],
+        imagenes: [
+          "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=60",
+          "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=60"
+        ]
+      },
+      practicas: {
+        texto: `
+          Las prácticas inclusivas consisten en estrategias que aseguran que todos los alumnos participen plenamente.
+          Se promueven dinámicas de trabajo cooperativo y un clima escolar positivo.
+          Implican adaptar la enseñanza a los diferentes ritmos y estilos de aprendizaje,
+          además de fomentar relaciones respetuosas para que todos se sientan seguros y valorados.
+          Las prácticas inclusivas se fortalecen cuando existe compromiso institucional, participación
+          de las familias y capacitación docente continua. Estas estrategias crean comunidades educativas
+          más empáticas y solidarias.`,
+        lista: [
+          "Uso de materiales accesibles.",
+          "Educación bilingüe e intercultural.",
+          "Actividades colaborativas donde todos aportan.",
+          "Prevención del acoso escolar.",
+          "Fomento de la empatía y el respeto."
+        ],
+        imagenes: [
+          "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=60",
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=60"
+        ]
+      },
+      testimonios: [
+        {
+          texto: "Como docente, integrar actividades cooperativas transformó la dinámica del aula: los estudiantes con dificultades encontraron su voz y los demás aprendieron a valorar distintas formas de pensar.",
+          autor: "María López — Docente de primaria"
+        },
+        {
+          texto: "Mi hijo con necesidades educativas especiales asiste feliz a la escuela. Gracias a las adaptaciones y al apoyo del equipo, participa en todas las actividades.",
+          autor: "Carlos Fernández — Padre de familia"
+        },
+        {
+          texto: "Antes me sentía excluida; ahora participo en proyectos con mis compañeros y las maestras me ayudan a aprender a mi ritmo. Me siento parte del grupo.",
+          autor: "Ana — Estudiante"
+        }
+      ],
+      conclusiones: {
+        texto: `
+          La inclusión educativa no es una meta estática sino un proceso continuo: requiere políticas claras, formación docente,
+          recursos accesibles y la participación activa de familias y comunidades. Cuando la educación es realmente inclusiva,
+          se generan beneficios para toda la sociedad: mayor equidad, cohesión social y mejor desarrollo de capacidades humanas. 
+          Para seguir impulsando la inclusión educativa, es fundamental evaluar continuamente los procesos,
+          escuchar las necesidades del estudiantado y promover ambientes colaborativos donde todos puedan
+          desarrollarse.`,
+        referencias: [
+          { texto: "UNESCO — Educación inclusiva", url: "https://www.unesco.org/es/education/inclusion" },
+          { texto: "UNICEF — Educación inclusiva", url: "https://www.unicef.org/education/inclusive-education" },
+          { texto: "Banco Mundial — Inclusión y educación", url: "https://www.worldbank.org" }
+        ]
+      },
+      videos: [
+        "https://www.youtube.com/embed/pgejZsoxb18",
+        "https://www.youtube.com/embed/uexu9c7uThc",
+        "https://www.youtube.com/embed/GhyrCCUiYJI"
+      ]
+    };
+
+    function cargarContenido() {
+      // Inclusión educativa
+      document.getElementById("texto-inclusion").textContent = baseDeDatos.inclusionEducativa.texto;
+      baseDeDatos.inclusionEducativa.imagenes.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Diversidad en el aula";
+        document.getElementById("imagenes-inclusion").appendChild(img);
+      });
+
+      // Principios
+      document.getElementById("texto-principios").textContent = baseDeDatos.principios.texto;
+      baseDeDatos.principios.lista.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        document.getElementById("lista-principios").appendChild(li);
+      });
+      baseDeDatos.principios.imagenes.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Trabajo en equipo";
+        document.getElementById("imagenes-principios").appendChild(img);
+      });
+
+      // Prácticas inclusivas
+      document.getElementById("texto-practicas").textContent = baseDeDatos.practicas.texto;
+      baseDeDatos.practicas.lista.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        document.getElementById("lista-practicas").appendChild(li);
+      });
+      baseDeDatos.practicas.imagenes.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Trabajo en equipo";
+        document.getElementById("imagenes-practicas").appendChild(img);
+      });
+
+      // Videos
+      baseDeDatos.videos.forEach(url => {
+        const iframe = document.createElement("iframe");
+        iframe.src = url;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        document.getElementById("videos-inclusion").appendChild(iframe);
+      });
+
+      // Testimonios
+      const contenedor = document.getElementById("contenedor-testimonios");
+      baseDeDatos.testimonios.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "testimonio";
+        const p = document.createElement("p");
+        p.textContent = t.texto;
+        const autor = document.createElement("div");
+        autor.className = "autor";
+        autor.textContent = t.autor;
+        div.appendChild(p);
+        div.appendChild(autor);
+        contenedor.appendChild(div);
+      });
+
+      // Conclusiones y referencias
+      document.getElementById("texto-conclusiones").textContent = baseDeDatos.conclusiones.texto;
+      const listaRef = document.getElementById("lista-referencias");
+      baseDeDatos.conclusiones.referencias.forEach(r => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = r.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = r.texto;
+        li.appendChild(a);
+        listaRef.appendChild(li);
+      });
+    }
+
+    cargarContenido();
+   
+  </script>
+  <style>
+  .animar-seccion {
+    animation: aparecer 0.8s ease;
+  }
+
+  @keyframes aparecer {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<script>
+  // Activa animación al hacer clic en una sección del menú
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', function() {
+      const id = this.getAttribute("href");
+      const seccion = document.querySelector(id);
+
+      // quita animaciones anteriores
+      document.querySelectorAll("section").forEach(s => {
+        s.classList.remove("animar-seccion");
+      });
+
+      // agrega animación
+      setTimeout(() => {
+        seccion.classList.add("animar-seccion");
+      }, 50);
+    });
+  });
+</script>
+
+<style>
+  img { opacity: 1 !important; visibility: visible !important; }
+</style>
+
+</body>
+</html>
